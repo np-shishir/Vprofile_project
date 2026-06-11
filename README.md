@@ -1,3 +1,8 @@
+A highly scalable enterprise Java web application. User requests to enter through a Load Balancer which distributes the traffic across multiple NGINX reverse proxy servers. NGINX forwards requests to several Apache Tomcat servers where application's business logic execute.
+    Tomcat servers use MemCached to cache frequently accessed data and reduce database load while use MySql server to access the persistent data. Shared files required by all application instances are maintained on an NFS server. 
+    For time-consuming or backgroung operation, application publishes messages to RabbitMQ which are processed asynchronously by multiple worker services.
+
+
 # Prerequisites
 #
 - JDK 17 or 21
